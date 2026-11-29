@@ -1844,6 +1844,14 @@ small.words-hint {
   line-height: 1.45;
 }
 
+.privacy-page-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sandstone);
+  text-decoration: underline;
+}
+
 .delete-go:not(:disabled) {
   border-color: #e0707a;
   background: rgb(224 112 122 / 0.25);

@@ -722,6 +722,11 @@ export const STRINGS = {
     hi: 'Is site pe kitne log aaye, ye hamare liye Cloudflare (ek bahar ki company) ginta hai, Cloudflare Web Analytics se. Isme koi cookie nahi lagti, aur aapka naam ya account use nahi bataya jaata.',
     en: 'Cloudflare, an outside company, counts the visits to this site for us (Cloudflare Web Analytics). It uses no cookies, and it is not told your name or account.',
   },
+  /** What signing in shares, and with whom: the last paragraph under "What we keep". */
+  privacySignIn: {
+    hi: 'Login Clerk (hamari login service) sambhalta hai. Google se login karne par Google aapka naam, email address aur profile photo Clerk ko deta hai; email code se login karne par Clerk woh email address rakhta hai. Hamare apne server pe inme se kuch save nahi hota, sirf Clerk ki di hui account id. Gulabi Gali aapka Google naam ya photo kahin nahi dikhata: profile ka naam aur avatar wahi hain jo aap yahan chunte ho. Account delete karne ka tareeka neeche likha hai.',
+    en: 'Sign-in is run by Clerk, our sign-in service. If you sign in with Google, Google gives Clerk your name, email address and profile picture; with an email code, Clerk keeps that email address. Our own server keeps none of these, only the account id Clerk gives you. Gulabi Gali never shows your Google name or picture: the name and avatar on your profile are the ones you choose here. Deleting your account is explained below.',
+  },
   privacyBenchTitle: { hi: 'Bench ki baatein', en: 'Bench talk' },
   privacyBench: {
     hi: 'Bench pe ki gayi baat-cheet save nahi hoti. Bas ek chhota sa 10 minute ka hissa server ki memory mein rehta hai, aur tabhi padha jaata hai jab us bench ki report hoti hai.',
@@ -744,6 +749,11 @@ export const STRINGS = {
   },
   privacyContactTitle: { hi: 'Sawaal ya shikayat', en: 'Questions or complaints' },
   privacyContact: { hi: 'Likhiye: gulabi-gali@manishbisht.me', en: 'Write to: gulabi-gali@manishbisht.me' },
+  /** The sheet's link to the public page at /privacy/ (privacy/page.ts). */
+  privacyOpenPage: { hi: 'Poora page kholo', en: 'Open as a page' },
+  /** On the public page only. */
+  privacyUpdated: { hi: 'Aakhri badlaav', en: 'Last updated' },
+  privacyHome: { hi: 'Gulabi Gali pe wapas', en: 'Back to Gulabi Gali' },
   privacyClose: { hi: 'Theek hai', en: 'OK' },
   deleteTitle: { hi: 'Account delete karo', en: 'Delete my account' },
   deleteWhat: {

@@ -1,32 +1,11 @@
-import { ANALYTICS_ON } from '../buildFlags'
-import { t, type Lang, type StringKey } from '../i18n/strings'
+import { t, type Lang } from '../i18n/strings'
+import { PRIVACY_PATH, PRIVACY_SECTIONS as SECTIONS } from '../privacy/sections'
 import { useDialog } from './useDialog'
 
 interface Props {
   lang: Lang
   onClose: () => void
 }
-
-const SECTIONS: [StringKey, StringKey][] = [
-  ['privacyStoredTitle', 'privacyStored'],
-  ['privacyStoredTitle', 'privacyStoredHeld'],
-  ['privacyStoredTitle', 'privacyStoredInvites'],
-  ['privacyStoredTitle', 'privacyStoredCounters'],
-  ['privacyStoredTitle', 'privacyStoredWaitlist'],
-  ['privacyStoredTitle', 'privacyStoredPosters'],
-  ['privacyStoredTitle', 'privacyStoredGoing'],
-  ['privacyStoredTitle', 'privacyStoredTombstone'],
-  ['privacyStoredTitle', 'privacyStoredErrors'],
-  ['privacyStoredTitle', 'privacyStoredPush'],
-  // the Web Analytics line, only in a build that counts visits with it
-  ...(ANALYTICS_ON ? ([['privacyStoredTitle', 'privacyAnalytics']] as [StringKey, StringKey][]) : []),
-  ['privacyBenchTitle', 'privacyBench'],
-  ['privacyReportsTitle', 'profilePrivacy'],
-  ['privacyReportsTitle', 'privacyReportsKept'],
-  ['privacyLocationTitle', 'privacyLocation'],
-  ['privacyDeleteTitle', 'privacyDelete'],
-  ['privacyContactTitle', 'privacyContact'],
-]
 
 /** What Gulabi Gali keeps, in plain words. Linked from the intro and the profile sheet. */
 export function PrivacySheet({ lang, onClose }: Props) {
@@ -50,6 +29,10 @@ export function PrivacySheet({ lang, onClose }: Props) {
             </div>
           )
         })}
+        {/* the same note as a page of its own (privacy/page.ts), to read at leisure or pass on */}
+        <a className="privacy-page-link" href={PRIVACY_PATH} target="_blank" rel="noopener">
+          {t('privacyOpenPage', lang)}
+        </a>
         <button type="button" className="auth-close" onClick={onClose}>
           {t('privacyClose', lang)}
         </button>
