@@ -149,9 +149,72 @@ function placePreviews(): Plugin {
   }
 }
 
+/**
+ * The day the privacy note last changed, `YYYY-MM-DD`: the latest commit that touched its strings (the block
+ * from `privacyLink` to `privacyClose` in the strings table) or its section list. Today's date where git cannot
+ * say (no git, or a file not yet committed); a shallow clone answers with the commit being built.
+ */
+function privacyUpdated(root: string): string {
+  const day = (args: string[]): string => {
+    try {
+      const out = execFileSync('git', ['log', '-1', '--format=%cs', ...args], {
+        cwd: root,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      })
+      return /^\d{4}-\d{2}-\d{2}$/m.exec(out)?.[0] ?? ''
+    } catch {
+      return ''
+    }
+  }
+  const days = [
+    day(['-s', '-L', '/privacyLink:/,/privacyClose:/:src/i18n/strings.ts']),
+    day(['--', 'src/privacy/sections.ts']),
+  ].filter(Boolean)
+  return days.sort().at(-1) ?? new Date().toISOString().slice(0, 10)
+}
+
+/**
+ * The privacy note as a public page, `privacy/index.html` (see src/privacy/page.ts): the same strings and
+ * section list as the in-app sheet, written out as static HTML with no script. `__GG_ANALYTICS__` is set for the
+ * module runner as it is for the bundle, so the page names Web Analytics exactly when the build has it.
+ */
+function privacyPage(): Plugin {
+  let root = ''
+  let analytics = false
+  return {
+    name: 'privacy-page',
+    apply: 'build',
+    configResolved(config) {
+      root = config.root
+      analytics = !!config.env.VITE_CF_BEACON_TOKEN
+    },
+    async generateBundle() {
+      type Built = { PRIVACY_FILE: string; privacyPage(o: { updated: string }): string }
+      const { module } = await runnerImport<Built>(join(root, 'src/privacy/page.ts'), {
+        root,
+        configFile: false,
+        logLevel: 'error',
+        define: { __GG_ANALYTICS__: JSON.stringify(analytics) },
+      })
+      this.emitFile({
+        type: 'asset',
+        fileName: module.PRIVACY_FILE,
+        source: module.privacyPage({ updated: privacyUpdated(root) }),
+      })
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), babel({ presets: [reactCompilerPreset()] }), contentSecurityPolicy(), placePreviews()],
+  plugins: [
+    react(),
+    babel({ presets: [reactCompilerPreset()] }),
+    contentSecurityPolicy(),
+    placePreviews(),
+    privacyPage(),
+  ],
   define: {
     // read by src/net/errorBeacon.ts
     __GG_BUILD__: JSON.stringify(buildSha()),

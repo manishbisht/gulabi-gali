@@ -19,7 +19,9 @@ function build(token: string) {
       .filter((f) => f.endsWith('.js'))
       .map((f) => readFileSync(join(out, 'assets', f), 'utf8'))
       .join('\n')
-    return { html, js }
+    // the public privacy page, emitted by every build (src/privacy/page.ts)
+    const privacy = readFileSync(join(out, 'privacy', 'index.html'), 'utf8')
+    return { html, js, privacy }
   } finally {
     rmSync(out, { recursive: true, force: true })
   }
@@ -33,7 +35,15 @@ it('only a build with VITE_CF_BEACON_TOKEN has the beacon, its CSP hosts, and th
   // the privacy sheet's section list names the line (the strings table always holds it, unquoted)
   expect(on.js).toMatch(/["'`]privacyAnalytics["'`]/)
 
+  // the public page says the same as the sheet, and never loads the app or the beacon
+  expect(on.privacy).toContain('<link rel="canonical" href="https://gulabi-gali.manishbisht.me/privacy/" />')
+  expect(on.privacy).toContain('Cloudflare, an outside company, counts the visits to this site')
+  expect(on.privacy).toMatch(/Cloudflare \(ek bahar ki company\) ginta hai/)
+  expect(on.privacy).not.toMatch(/<script|cloudflareinsights/)
+
   const off = build('')
+  expect(off.privacy).toContain('Sign-in is run by Clerk')
+  expect(off.privacy).not.toMatch(/Cloudflare|<script/)
   expect(off.html).not.toContain('cloudflareinsights')
   expect(off.js).not.toMatch(/["'`]privacyAnalytics["'`]/)
 }, 60000)
