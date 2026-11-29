@@ -91,6 +91,13 @@ numbered files in `backend/migrations/`, applied with the same command.
 3. Set the allowed origin to `https://gulabi-gali.manishbisht.me` (Clerk, Configure, Domains / allowed
    origins), so Clerk accepts sign-ins from the site. The Worker also checks that a token was minted for one
    of our origins.
+
+   **Google's consent screen.** Signing in with Google on a production instance uses your own Google OAuth
+   client (Google Cloud console, APIs & Services), and its consent screen asks for two links on the site's own
+   domain. The application home page is `https://gulabi-gali.manishbisht.me` and the privacy policy link is
+   `https://gulabi-gali.manishbisht.me/privacy/`: the in-app privacy note as a static page, made by the build
+   from the same strings (`frontend/src/privacy/`).
+
 4. From Clerk's API keys page, set two secrets on the Worker (from `backend/`):
 
    ```sh
